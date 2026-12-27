@@ -34,15 +34,28 @@ QtObject {
     }
 
     // -- palette ----------------------------------------------------------
-    readonly property color background: isDark ? "#17171b" : "#f2f2f5"
-    readonly property color surface: isDark ? "#242429" : "#ffffff"
-    readonly property color surfaceRaised: isDark ? "#2e2e34" : "#f7f7fa"
-    readonly property color onSurface: isDark ? "#f6f6f8" : "#1b1b20"
-    readonly property color onSurfaceMuted: isDark ? "#9a9aa4" : "#6a6a74"
-    readonly property color outline: isDark ? Qt.rgba(1, 1, 1, 0.10)
-                                            : Qt.rgba(0, 0, 0, 0.09)
-    readonly property color accent: "#ffb648"
-    readonly property color danger: isDark ? "#ff6b6b" : "#c92a2a"
+    // "auto" takes its colours from the desktop colour scheme, live. Surfaces are
+    // mixed from background and text, as many schemes use one background throughout.
+    readonly property bool followScheme: mode !== "light" && mode !== "dark"
+    readonly property color schemeBackground: Kirigami.Theme.backgroundColor
+    readonly property color schemeText: Kirigami.Theme.textColor
+
+    readonly property color background: followScheme ? schemeBackground
+                                      : isDark ? "#17171b" : "#f2f2f5"
+    readonly property color surface: followScheme ? blend(schemeBackground, schemeText, 0.07)
+                                   : isDark ? "#242429" : "#ffffff"
+    readonly property color surfaceRaised: followScheme ? blend(schemeBackground, schemeText, 0.12)
+                                         : isDark ? "#2e2e34" : "#f7f7fa"
+    // Not "onSurface": QML never applies that binding, so it stays black.
+    readonly property color textColor: followScheme ? schemeText
+                                     : isDark ? "#f6f6f8" : "#1b1b20"
+    readonly property color onSurfaceMuted: followScheme ? Kirigami.Theme.disabledTextColor
+                                          : isDark ? "#9a9aa4" : "#6a6a74"
+    readonly property color outline: followScheme ? Qt.rgba(schemeText.r, schemeText.g, schemeText.b, 0.12)
+                                   : isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.09)
+    readonly property color accent: followScheme ? Kirigami.Theme.highlightColor : "#ffb648"
+    readonly property color danger: followScheme ? Kirigami.Theme.negativeTextColor
+                                  : isDark ? "#ff6b6b" : "#c92a2a"
 
     // Colour of a lit bulb's fill, kept readable against the card.
     function litFill(hex) {
@@ -57,8 +70,8 @@ QtObject {
     // a light card even under a dark theme. Ink is therefore chosen from the
     // actual composited background rather than from the theme.
 
-    readonly property color inkDark: "#15151a"
-    readonly property color inkLight: "#f3f3f6"   // soft white, not pure
+    readonly property color inkDark: !followScheme ? "#15151a" : isDark ? schemeBackground : schemeText
+    readonly property color inkLight: !followScheme ? "#f3f3f6" : isDark ? schemeText : schemeBackground
 
     function _channel(v) {
         return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)
@@ -99,7 +112,10 @@ QtObject {
     // secondary while staying above the 4.5:1 WCAG AA bar for small text.
     function mutedInkFor(background) {
         var ink = inkFor(background)
-        return Qt.rgba(ink.r, ink.g, ink.b, 0.88)
+        // Softer scheme colours can't always spare the step back. 5 leaves room for
+        // the fill gradient, which is only sampled at one point.
+        var alpha = contrast(blend(background, ink, 0.88), background) >= 5 ? 0.88 : 1
+        return Qt.rgba(ink.r, ink.g, ink.b, alpha)
     }
 
     // -- metrics ----------------------------------------------------------

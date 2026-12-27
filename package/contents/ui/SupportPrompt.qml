@@ -61,7 +61,7 @@ Item {
             PlasmaComponents.Label {
                 text: "Enjoying Hue Desk?"
                 font: theme.titleFont
-                color: theme.onSurface
+                color: theme.textColor
                 horizontalAlignment: Text.AlignHCenter
                 Layout.fillWidth: true
             }

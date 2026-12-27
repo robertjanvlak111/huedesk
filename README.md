@@ -137,7 +137,7 @@ the preview on the right is the real widget, loaded from the installed files.
 
 | | |
 | --- | --- |
-| **Theme** | Light, dark, or follow the desktop |
+| **Theme** | Light, dark, or follow the desktop's colour scheme |
 | **Font and text size** | Archivo SemiExpanded by default, or any installed family, 75–150% |
 | **Density** | Compact, cosy or comfortable spacing |
 | **Corner rounding, card opacity** | Match your desktop's look |

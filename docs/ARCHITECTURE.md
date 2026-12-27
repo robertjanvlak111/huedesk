@@ -81,8 +81,10 @@ against the bridge.
 
 `Theme.qml` resolves every colour, metric and font from the widget's own
 configuration rather than from Kirigami, which is what allows the widget to be
-dark while the desktop is light. `auto` falls back to the luminance of
-`Kirigami.Theme.backgroundColor`.
+dark while the desktop is light. `auto` takes its colours from the desktop's
+colour scheme instead, and updates when the scheme does. Cards are mixed from
+the scheme's background and text colours, since many schemes use the same
+background everywhere and the cards would otherwise disappear.
 
 The icons in `package/contents/icons/` are bundled deliberately: Breeze has no
 `lightbulb-symbolic`, `sofa-symbolic` or `bed-symbolic`, and a widget that

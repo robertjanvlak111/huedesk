@@ -28,7 +28,7 @@ ColumnLayout {
     PlasmaComponents.Label {
         text: "Connect your bridge"
         font: theme.titleFont
-        color: theme.onSurface
+        color: theme.textColor
         Layout.alignment: Qt.AlignHCenter
     }
 
