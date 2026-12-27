@@ -78,7 +78,7 @@ Item {
                 PlasmaComponents.Label {
                     text: "Lights"
                     font: theme.titleFont
-                    color: theme.onSurface
+                    color: theme.textColor
                 }
 
                 PlasmaComponents.Label {

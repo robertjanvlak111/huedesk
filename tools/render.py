@@ -28,7 +28,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Render Hue Desk offscreen.")
-    ap.add_argument("--theme", default="dark", choices=["dark", "light"])
+    ap.add_argument("--theme", default="dark", choices=["auto", "dark", "light"])
     ap.add_argument("--density", default="cosy",
                     choices=["compact", "cosy", "comfortable"])
     ap.add_argument("--font-scale", type=int, default=100)
